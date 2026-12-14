@@ -88,8 +88,20 @@ Some missing files (in .gitignore)
   - string fields: Similarity based on characters
 - Literal and integer reported as accuracy, strings as similarity.
 
+## Contributors
+
+LLMDap was developed at SINTEF in the UPCAST project (https://www.upcast-project.eu/).
+
+| Part of the code | Folder | Contributors |
+|---|---|---|
+| LLMDap profiler: metadata generation pipeline (context shortening, form filling, evaluation) | `profiler/` | Sondre Sørbø, Shanshan Jiang, Phil Tinn (SINTEF) |
+| LLMDapCat: LLM-based data catalogue (Streamlit UI, catalogue, Q&A) | `llm_ui/` | Shang Ferheng Karim, Aisha Kelifa, Amanda Marie Holsæter Kjær (OsloMet) |
+
+To cite LLMDap, use the "Cite this repository" button on GitHub (it reads `CITATION.cff`) or the Zenodo DOI of the release you used.
+
 ## Publications
 Further information can be found in the following publications:
 - Shanshan Jiang, Sondre Sørbø, Phil Tinn, Shang Ferheng Karim and Dumitru Roman (2025). LLMDap: LLM-based Data Profiling and Sharing. Third Data Economy Workshop, 2025. https://www.vldb.org/2025/Workshops/VLDB-Workshops-2025/DEC/DEC25_5.pdf
 - Phil Tinn, Sondre Sørbø, Shanshan Jiang, Konstantinos Voutetakis, Sotiris Moudouris Giounis, Eleftherios Pilalis, Olga Papadodima, Dumitru Roman (2025). Pre-Meta: Priors-augmented Retrieval for LLM-based Metadata Generation. Bioinformatics, 2025; https://doi.org/10.1093/bioinformatics/btaf519
+- Shang Ferheng Karim, Aisha Kelifa, Amanda Marie Holsæter Kjær, Shanshan Jiang, Sondre Sørbø and Dumitru Roman (2025). LLMDapCat: An LLM-based Data Catalogue System for Data Sharing and Exploration. https://ceur-ws.org/Vol-4085/paper80.pdf
 
