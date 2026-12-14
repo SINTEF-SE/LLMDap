@@ -1,0 +1,131 @@
+# Citation metadata for LLMDap (Citation File Format 1.2.0).
+# Read by GitHub ("Cite this repository") and by Zenodo when a GitHub release is archived.
+# Commit this file to main BEFORE tagging v1.0.1, so that the tagged release contains it.
+# To check before committing: date-released.
+cff-version: 1.2.0
+message: >-
+  If you use LLMDap or LLMDapCat, please cite this software and the
+  related publication(s) listed under 'references': LLMDap and Pre-Meta
+  for the metadata generation (profiler), LLMDapCat for the data catalogue.
+type: software
+title: "LLMDap: LLM-based data profiling and sharing"
+version: 1.0.1
+date-released: 2026-12-14    # set to the date of the v1.0.1 tag and release
+license: MIT
+repository-code: "https://github.com/SINTEF-SE/LLMDap"
+abstract: >-
+  LLMDap is an LLM-based data pipeline framework for dataset profiling and
+  sharing. It generates structured metadata from documents such as
+  scientific papers: it shortens the context with retrieval (RAG, BM25,
+  KeyBERT) and fills a user-defined metadata schema with constrained LLM
+  output. It is LLM-agnostic and domain-independent, and has been
+  evaluated in the biomedical domain. LLMDapCat, included in the
+  repository, is an LLM-based data catalogue for data providers and
+  consumers, with metadata generation and question answering over
+  datasets. Version 1.0.1 is the final state from the UPCAST project (https://www.upcast-project.eu/).
+  The LLMDap profiler was developed by Sondre Sørbø, Shanshan Jiang
+  and Phil Tinn; the LLMDapCat data catalogue (llm_ui/) by Shang Ferheng
+  Karim, Aisha Kelifa and Amanda Marie Holsæter Kjær.
+keywords:
+  - metadata generation
+  - data profiling
+  - data sharing
+  - data catalogue
+  - large language models
+  - retrieval-augmented generation
+  - FAIR data
+authors:
+  # Code contributors. LLMDap (profiler):
+  - given-names: Sondre
+    family-names: Sørbø
+    affiliation: SINTEF
+    orcid: "https://orcid.org/0000-0003-0673-5107"
+  - given-names: Shanshan
+    family-names: Jiang
+    affiliation: SINTEF
+    orcid: "https://orcid.org/0000-0001-6862-5187"
+  - given-names: Phil
+    family-names: Tinn
+    affiliation: SINTEF
+    orcid: "https://orcid.org/0000-0002-4977-7465"
+  # LLMDapCat (data catalogue, llm_ui/):
+  - given-names: Shang Ferheng
+    family-names: Karim
+    affiliation: OsloMet – Oslo Metropolitan University    
+  - given-names: Aisha
+    family-names: Kelifa
+    affiliation: OsloMet – Oslo Metropolitan University    
+  - given-names: Amanda Marie
+    family-names: Holsæter Kjær
+    affiliation: OsloMet – Oslo Metropolitan University    
+# After the first Zenodo release, add the concept DOI (it points to all versions):
+# identifiers:
+#   - type: doi
+#     value: "10.5281/zenodo.XXXXXXX"
+#     description: Concept DOI for all versions of LLMDap
+references:
+  - type: conference-paper
+    title: "LLMDap: LLM-based Data Profiling and Sharing"
+    authors:
+      - given-names: Shanshan
+        family-names: Jiang
+      - given-names: Sondre
+        family-names: Sørbø
+      - given-names: Phil
+        family-names: Tinn
+      - given-names: Shang Ferheng
+        family-names: Karim
+      - given-names: Dumitru
+        family-names: Roman
+    year: 2025
+    collection-title: "Third Data Economy Workshop (DEC 2025), VLDB 2025 Workshops"
+    url: "https://www.vldb.org/2025/Workshops/VLDB-Workshops-2025/DEC/DEC25_5.pdf"
+  - type: article
+    title: "Pre-Meta: Priors-augmented Retrieval for LLM-based Metadata Generation"
+    authors:
+      - given-names: Phil
+        family-names: Tinn
+      - given-names: Sondre
+        family-names: Sørbø
+      - given-names: Shanshan
+        family-names: Jiang
+      - given-names: Konstantinos
+        family-names: Voutetakis
+      - given-names: Sotiris
+        family-names: Moudouris Giounis
+      - given-names: Eleftherios
+        family-names: Pilalis
+      - given-names: Olga
+        family-names: Papadodima
+      - given-names: Dumitru
+        family-names: Roman
+    year: 2025
+    journal: Bioinformatics
+    doi: 10.1093/bioinformatics/btaf519
+  - type: conference-paper
+    title: "LLMDapCat: An LLM-based Data Catalogue System for Data Sharing and Exploration"
+    authors:
+      - given-names: Shang Ferheng
+        family-names: Karim
+      - given-names: Aisha
+        family-names: Kelifa
+      - given-names: Amanda Marie
+        family-names: Holsæter Kjær
+      - given-names: Shanshan
+        family-names: Jiang
+      - given-names: Sondre
+        family-names: Sørbø
+      - given-names: Dumitru
+        family-names: Roman
+    year: 2025
+    collection-title: "Joint Proceedings of Industry, Doctoral Consortium, Posters and Demos of the 24th International Semantic Web Conference (ISWC-C 2025)"
+    publisher:
+      name: CEUR-WS.org
+    volume: 4085
+    start: 483
+    end: 488
+    conference:
+      name: "24th International Semantic Web Conference (ISWC 2025)"
+      city: Nara
+      country: JP
+    url: "https://ceur-ws.org/Vol-4085/paper80.pdf"
