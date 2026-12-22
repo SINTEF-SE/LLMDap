@@ -1,8 +1,10 @@
 **/__pycache__/
-profiler/wandb/
-profiler/openai_key.py
-profiler/all_results/**.json
-profiler/output_log.txt
+wandb/
+llmdap/core/openai_key.py
+all_results/
+output_log.txt
+*.egg-info/
+build/
 ontologies/efo.owl
 ontologies/bto.owl
 *.swp

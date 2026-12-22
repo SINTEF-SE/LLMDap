@@ -10,8 +10,8 @@ import fcntl
 import os
 import openai
 
-import form_filling
-import context_shortening
+from llmdap.core import form_filling
+from llmdap.core import context as context_shortening
 
 def make_optional_model(model: pydantic.BaseModel) -> pydantic.BaseModel:
     """

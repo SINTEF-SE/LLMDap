@@ -12,8 +12,8 @@ from difflib import SequenceMatcher
 import openai
 
 
-from form_filling import listify_pydantic
-from form_filling import regex_handling
+from llmdap.core.form_filling import listify_pydantic
+from llmdap.core.form_filling import regex_handling
 
 
 

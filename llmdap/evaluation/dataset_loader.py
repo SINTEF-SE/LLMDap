@@ -21,7 +21,7 @@ def get_simple_test(max_amount):
 
 
     # add emtpy arrays (i.e. missing labels) for the other fields in the arxpr schema
-    import metadata_schemas 
+    from llmdap.core.schemas import biomed as metadata_schemas
     for fieldname in metadata_schemas.arxpr_schema.__fields__:
         for label_id in labels:
             if not fieldname in labels[label_id]:

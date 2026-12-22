@@ -2,16 +2,16 @@ import argparse
 import yaml
 from types import SimpleNamespace
 
-from load_modules import load_modules
-from run_modules import FormFillingIterator
+from llmdap.core.load_modules import load_modules
+from llmdap.core.run_modules import FormFillingIterator
+from llmdap.core.defaults import load_argument_template
 
 
 
 
 def add_defaults(parameters):
     """ given parameters for a run, add default values for all fields that are not included (from arguments.yaml) """
-    with open("arguments.yaml", "r") as f:
-        argument_template = yaml.safe_load(f)
+    argument_template = load_argument_template()
 
     for argtype in argument_template:
         for argname in argument_template[argtype]:
@@ -76,13 +76,13 @@ def call_inference(
         if parsed_paper_text:
             paper_text = paper_argument[key]
         elif raw_xml_paper_text:
-            import dataset_loader
+            from llmdap.evaluation import dataset_loader
             paper_text = dataset_loader.parse_raw_xml_string(paper_argument[key])
         elif paper_path:
-            import dataset_loader
+            from llmdap.evaluation import dataset_loader
             paper_text = dataset_loader.load_paper_text_from_file_path(paper_argument[key])
         elif paper_url:
-            import dataset_loader
+            from llmdap.evaluation import dataset_loader
             paper_text = dataset_loader.load_paper_text_from_url(paper_argument[key])
         else:
             raise ValueError
@@ -99,7 +99,7 @@ if __name__ == "__main__":
     
     path = "/mnt/data/upcast/data/all_xmls/12093373_ascii_pmcoa.xml"
     path2= "/mnt/data/upcast/data/all_xmls/12095422_ascii_pmcoa.xml"
-    import dataset_loader
+    from llmdap.evaluation import dataset_loader
 
     parsed_xml_paper_text = dataset_loader.load_paper_text_from_file_path(path)
     with open(path, "r") as f:
@@ -110,8 +110,8 @@ if __name__ == "__main__":
     paper_url2= "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/12095422/ascii"
 
 
-    from metadata_schemas.arxpr2_schema import Metadata_form as schema
-    from metadata_schemas.arxpr2_schema import get_shuffled_form_generator
+    from llmdap.core.schemas.biomed.arxpr2_schema import Metadata_form as schema
+    from llmdap.core.schemas.biomed.arxpr2_schema import get_shuffled_form_generator
     schema = get_shuffled_form_generator(25, v3=True)()
     #from metadata_schemas.nhrf_qa_schema import Metadata_form as schema
 

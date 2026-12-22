@@ -3,10 +3,10 @@ import pprint
 import torch
 import typing
 
-from context_shortening import RAG
-from context_shortening.chunking import chunk_by_headeres_and_clean
-from context_shortening import keybert_functions
-from context_shortening import get_ontology_descriptions
+from llmdap.core.context import RAG
+from llmdap.core.context.chunking import chunk_by_headeres_and_clean
+from llmdap.core.context import keybert_functions
+from llmdap.core.context import get_ontology_descriptions
 
 
 

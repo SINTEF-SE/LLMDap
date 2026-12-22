@@ -5,8 +5,9 @@ from types import SimpleNamespace
 import outlines
 import torch
 
-from load_modules import load_modules
-from run_modules import FormFillingIterator
+from llmdap.core.load_modules import load_modules
+from llmdap.core.run_modules import FormFillingIterator
+from llmdap.core.defaults import load_argument_template
 
 # Load llm now instead of for each run
 #model_id = "hugging-quants/Meta-Llama-3.1-8B-Instruct-GPTQ-INT4"
@@ -21,8 +22,7 @@ PRELOADED_DATASET = None
 def add_defaults(parameters):
     """ given parameters for a run, add default values for all fields that are not included (from arguments.yaml) """
 
-    with open("arguments.yaml", "r") as f:
-        argument_template = yaml.safe_load(f)
+    argument_template = load_argument_template()
 
     for argtype in argument_template:
         for argname in argument_template[argtype]:

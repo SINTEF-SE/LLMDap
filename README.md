@@ -15,15 +15,16 @@ setup environment:
 ```
 conda create --name upcast python==3.10.14
 conda activate upcast
-pip install -r profiler/requirements.txt
+pip install -r requirements.txt
+pip install -e . --no-deps
 pip install --upgrade werkzeug==2.3.8
 ```
 (werkzeug must be downgraded from the required version, causing a warning)
 
 run on a simple test case:
 ```
-cd profiler
-python main.py --dataset simple_test --no-log
+llmdap-profile --dataset simple_test --no-log
+# or: python -m llmdap.cli --dataset simple_test --no-log
 ```
 
 Look through `introduction.ipynb` for an introduction to how the different parts work.
