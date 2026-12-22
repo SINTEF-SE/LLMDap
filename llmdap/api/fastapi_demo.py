@@ -26,9 +26,9 @@ from pathlib import Path
 #import sys
 import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))  # Add root directory (llmdap/profiler)
-import run_inference
-from api.llmdap_options import LLMDapOptions
-from api.llmdap_options import AppName
+from llmdap.core import run_inference
+from llmdap.api.llmdap_options import LLMDapOptions
+from llmdap.api.llmdap_options import AppName
 
 
 app = FastAPI()
@@ -51,7 +51,7 @@ logger = logging.getLogger(__name__)
 #        self.url = url
 #        self.similarity_k = 5 # default
 #        self.field_info_to_compare = "choices" # default 
-#        from metadata_schemas.arxpr2_schema import Metadata_form as schema
+#        from llmdap.core.schemas.biomed.arxpr2_schema import Metadata_form as schema
 #        self.schema = schema
 
 # Enum to represent available apps (profilers)
@@ -145,7 +145,7 @@ def run_App3(file: Path, url: str, flag: str, options: LLMDapOptions):
 
     #paper_url = "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/12093373/ascii"
     #TODO: user optionally upload a schema 
-    from metadata_schemas.arxpr2_schema import Metadata_form as default_schema
+    from llmdap.core.schemas.biomed.arxpr2_schema import Metadata_form as default_schema
     # parse the optional parameters
     similarity_k = options.similarity_k if options.similarity_k else 5
     print(f"similarity_k: {similarity_k}")

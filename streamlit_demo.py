@@ -9,7 +9,7 @@ from pathlib import Path
 import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))  # Add root directory (llmdap/profiler)
 
-from profiler.api.llmdap_options import LLMDapOptions
+from llmdap.api.llmdap_options import LLMDapOptions
 
 def main():
     st.title("UPCAST Data Profiling Demo")

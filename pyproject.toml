@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmdap"
+version = "1.1.0.dev0"
+description = "LLMDap: LLM-based metadata profiler for scientific documents"
+readme = "README.md"
+license = "MIT"
+license-files = ["Licence"]
+requires-python = ">=3.10"
+dynamic = ["dependencies"]
+
+[project.scripts]
+llmdap-profile = "llmdap.cli:main"
+
+[tool.setuptools.dynamic]
+# same pins as v1.0.1; optional groups and new pins come in step 6
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+include = ["llmdap*"]
+
+[tool.setuptools.package-data]
+llmdap = ["arguments.yaml"]

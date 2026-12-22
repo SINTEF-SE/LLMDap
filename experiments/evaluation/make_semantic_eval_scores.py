@@ -1,5 +1,5 @@
 
-from evaluation import similarity, define_semantic_model
+from llmdap.evaluation.evaluation import similarity, define_semantic_model
 import json
 
 with open("all_results/arxpr3_scores.json") as f:

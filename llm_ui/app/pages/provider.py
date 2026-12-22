@@ -30,7 +30,7 @@ def import_dependencies():
     import_errors = []
 
     try:
-        from profiler.run_inference import call_inference
+        from llmdap.core.run_inference import call_inference
         dependencies["call_inference"] = call_inference
     except ImportError as e: import_errors.append(f"call_inference: {e}")
     try:
@@ -294,7 +294,7 @@ def get_default_schema_model():
      """Loads the default Pydantic schema model class."""
      try:
          # Import directly inside the cached function
-         from profiler.metadata_schemas import arxpr2_schema
+         from llmdap.core.schemas.biomed import arxpr2_schema
          # Check the imported module directly
          if hasattr(arxpr2_schema, 'Metadata_form'): # Corrected: Check the imported module
              return arxpr2_schema.Metadata_form

@@ -5,7 +5,7 @@ from unittest.mock import MagicMock, patch
 import builtins
 
 from llm_ui.app.pages import profiler
-from profiler.metadata_schemas.arxpr2_schema import Metadata_form
+from llmdap.core.schemas.biomed.arxpr2_schema import Metadata_form
 
 
 class TestProfiler(unittest.TestCase):

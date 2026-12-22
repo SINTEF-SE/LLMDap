@@ -1,14 +1,13 @@
 import argparse
 
-from load_modules import load_modules
-from run_modules import FormFillingIterator
+from llmdap.core.load_modules import load_modules
+from llmdap.core.run_modules import FormFillingIterator
+from llmdap.core.defaults import load_argument_template
 
 
 def parse_terminal_arguments():
 
-    import yaml
-    with open("arguments.yaml", "r") as f:
-        argument_template = yaml.safe_load(f)
+    argument_template = load_argument_template()
 
     parser = argparse.ArgumentParser()
 
@@ -26,9 +25,11 @@ def parse_terminal_arguments():
     args = parser.parse_args()
     return args
 
-if __name__ == "__main__":
-
-
+def main():
     args = parse_terminal_arguments()
     prepared_kwargs = load_modules(args)
     FormFillingIterator(args, **prepared_kwargs)()
+
+
+if __name__ == "__main__":
+    main()

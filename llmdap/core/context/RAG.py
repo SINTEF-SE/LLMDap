@@ -1,6 +1,6 @@
 import dspy
 import weave
-import metadata_schemas 
+from llmdap.core.schemas import biomed as metadata_schemas
 from llama_index.core import VectorStoreIndex
 from llama_index.llms.ollama import Ollama
 from llama_index.embeddings.ollama import OllamaEmbedding
@@ -35,11 +35,11 @@ from llama_index.core.extractors import (
     BaseExtractor,
 )
 
-from context_shortening.chunking import chunk_by_headeres_and_clean
+from llmdap.core.context.chunking import chunk_by_headeres_and_clean
 
 def set_openai_api_key():
     import openai
-    from openai_key import API_KEY
+    from llmdap.core.openai_key import API_KEY
     openai.api_key = API_KEY
 
 

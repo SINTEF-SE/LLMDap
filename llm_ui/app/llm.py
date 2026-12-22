@@ -11,7 +11,7 @@ try:
 except ImportError:
     sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '../..')))
     try:
-        from profiler.openai_key import API_KEY
+        from llmdap.core.openai_key import API_KEY
     except ImportError:
         API_KEY = None
 if API_KEY:

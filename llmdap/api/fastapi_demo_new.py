@@ -15,7 +15,7 @@ import shutil
 import sys
 import os
 sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))  # Add root directory (llmdap/profiler)
-import run_inference
+from llmdap.core import run_inference
 
 
 app = FastAPI()
@@ -117,7 +117,7 @@ def run_App3(file: Path, url: str, flag: str):
 
     #paper_url = "https://www.ncbi.nlm.nih.gov/research/bionlp/RESTful/pmcoa.cgi/BioC_xml/12093373/ascii"
     #TODO: user optionally upload a schema 
-    from metadata_schemas.arxpr2_schema import Metadata_form as schema
+    from llmdap.core.schemas.biomed.arxpr2_schema import Metadata_form as schema
     result = run_inference.call_inference(schema,
             # choose one to try out
             #parsed_paper_text = parsed_xml_paper_text,

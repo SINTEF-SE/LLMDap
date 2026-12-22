@@ -4,18 +4,18 @@ import openai
 import importlib
 import torch
 
-import dataset_loader
-import metadata_schemas 
-import form_filling
-import evaluation
-import context_shortening
+from llmdap.evaluation import dataset_loader
+from llmdap.core.schemas import biomed as metadata_schemas
+from llmdap.core import form_filling
+from llmdap.evaluation import evaluation
+from llmdap.core import context as context_shortening
 
 import nltk
 nltk.download('averaged_perceptron_tagger_eng')
 
 
 def set_openai_api_key():
-    from openai_key import API_KEY
+    from llmdap.core.openai_key import API_KEY
     openai.api_key = API_KEY
 
 
