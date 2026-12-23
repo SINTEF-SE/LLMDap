@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmdap-example-plugin"
+version = "0.1.0"
+description = "Example LLMDap plug-in: a connector registered through an entry point"
+license = "MIT"
+requires-python = ">=3.10"
+dependencies = ["llmdap"]
+
+[project.entry-points."llmdap.connectors"]
+example_static = "llmdap_example_plugin.connector:StaticConnector"
+
+[tool.setuptools.packages.find]
+include = ["llmdap_example_plugin*"]

@@ -3,6 +3,7 @@
     llmdap profile [run arguments]   fill out forms / run an evaluation (arguments as in arguments.yaml)
     llmdap settings                  show the effective settings (paths, devices, LLM backend; secrets hidden)
     llmdap setup                     download the nltk data used when reading papers
+    llmdap plugins                   list the registered LLM providers, connectors and other extensions
 
 llmdap-profile [run arguments] is the step 2 command and stays as a short form of llmdap profile.
 Run arguments describe the experiment and form the cache key; settings (environment variables
@@ -53,6 +54,7 @@ def parse_app_arguments(argv=None):
         "profile", help="fill out forms or run an evaluation (run arguments as in arguments.yaml)"))
     commands.add_parser("settings", help="show the effective settings (secrets hidden)")
     commands.add_parser("setup", help="download the nltk data used when reading papers")
+    commands.add_parser("plugins", help="list the registered LLM providers, connectors and other extensions")
     args = parser.parse_args(argv)
     command = args.command
     del args.command
@@ -85,6 +87,19 @@ def app_main(argv=None):
         from llmdap.core.config import ensure_nltk_data
         ensure_nltk_data()
         print("nltk data present")
+    elif command == "plugins":
+        print(describe_plugins())
+
+
+def describe_plugins() -> str:
+    from llmdap.core.registry import ALL
+
+    lines = []
+    for key, registry in ALL.items():
+        lines.append(f"{key} (entry-point group {registry.group}):")
+        names = registry.names()
+        lines += [f"  {name}  [{registry.origin(name)}]" for name in names] or ["  (none yet)"]
+    return "\n".join(lines)
 
 
 if __name__ == "__main__":
