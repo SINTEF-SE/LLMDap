@@ -1,6 +1,8 @@
 import json
 from langchain_community.document_loaders import UnstructuredXMLLoader
 
+from llmdap.core import config  # data folder (setting data_dir) and nltk data
+
 
 def get_simple_test(max_amount):
     """ Simple test made to check that things work in a quick/low cost way/simple way """
@@ -31,7 +33,7 @@ def get_simple_test(max_amount):
 
 def load_nhrf_examples2(max_amount):
     """ test of single paper with NHRF ground truth """
-    data_folder = "/mnt/data/upcast/data/"
+    data_folder = config.data_folder()
     labels = {
             "26359337":{
                 "dataset_design": ["Melanoma vs germ-line"],
@@ -56,7 +58,7 @@ def load_nhrf_examples3(max_amount):
     return paper_texts, {}
 
 def load_nhrf_examples(max_amount):
-    data_folder = "/mnt/data/upcast/data/"
+    data_folder = config.data_folder()
 
     dummy_labels = {
             33495476:0,
@@ -69,7 +71,7 @@ def load_nhrf_examples(max_amount):
 
 def load_ega_data(max_amount = 10):
     """ get the ega (European Genome-Phenome Archive) dataset """
-    data_folder = "/mnt/data/upcast/data/"
+    data_folder = config.data_folder()
 
     with open(data_folder + "ega/prepared_dataset.json") as file:
         labels = json.load(file)
@@ -82,7 +84,7 @@ def load_arxpr_data(max_amount = 10, version = "", mode = "train"):
 
     version: "" or "2_25", or "3_X. Version 2 has fewer fields (more carefully picked) with only some labels included (25).
     3_25_X is normalised (as good as possible. X is number of values per field. Dataset must be made first (for each new X)"""
-    data_folder = "/mnt/data/upcast/data/"
+    data_folder = config.data_folder()
 
     if mode == "train":
         with open(data_folder + f"arxpr{version}_metadataset_train.json") as file:
@@ -118,7 +120,7 @@ def load_arxpr_data(max_amount = 10, version = "", mode = "train"):
 class Arxpr_generator:
     """ similar to load_arxpr_data, but in (pseudo-)generator styele - documents are loaded one at a time as needed, instead of upfront """
     def __init__(self, version = "", mode = "train"):
-        self.data_folder = "/mnt/data/upcast/data/"
+        self.data_folder = config.data_folder()
 
         if mode == "train":
             with open(self.data_folder + f"arxpr{version}_metadataset_train.json") as file:
@@ -157,7 +159,7 @@ class Studytype_generator(Arxpr_generator):
 
 def load_study_type_data(max_amount = 10):
     """ like load_arxpr_data but with only the study type labels (for using ontology information) """
-    data_folder = "/mnt/data/upcast/data/"
+    data_folder = config.data_folder()
 
     with open(data_folder + "arxpr_metadataset_train.json") as file:
         train_labels = json.load(file)
@@ -184,6 +186,7 @@ def load_paper_text(labels, max_amount,data_folder, mode = "elements"):
 
     mode : "single" or "elements" """
 
+    config.ensure_nltk_data()
     full_xmls = {}
     i = 0
     for key in labels:
@@ -221,6 +224,7 @@ def load_paper_text_from_file_path(xml_file, mode = "elements"):
     """ 
     loads singe xml file from absolute path (used in inference)
     mode : "single" or "elements" """
+    config.ensure_nltk_data()
     if mode == "single":
         # single
         paper_text = UnstructuredXMLLoader(xml_file, mode = "single").load()[0].page_content
@@ -247,6 +251,7 @@ def load_paper_text_from_url(paper_url):
 def parse_raw_xml_string(raw_xml_string):
     from unstructured.partition.xml import partition_xml
     from lxml.etree import XMLSyntaxError
+    config.ensure_nltk_data()
     try:
         docs = partition_xml(text=raw_xml_string)
     except XMLSyntaxError as e:

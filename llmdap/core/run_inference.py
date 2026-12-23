@@ -97,8 +97,9 @@ def call_inference(
 if __name__ == "__main__":
 
     
-    path = "/mnt/data/upcast/data/all_xmls/12093373_ascii_pmcoa.xml"
-    path2= "/mnt/data/upcast/data/all_xmls/12095422_ascii_pmcoa.xml"
+    from llmdap.core.config import data_folder
+    path = data_folder() + "all_xmls/12093373_ascii_pmcoa.xml"
+    path2= data_folder() + "all_xmls/12095422_ascii_pmcoa.xml"
     from llmdap.evaluation import dataset_loader
 
     parsed_xml_paper_text = dataset_loader.load_paper_text_from_file_path(path)

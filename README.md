@@ -23,9 +23,20 @@ pip install --upgrade werkzeug==2.3.8
 
 run on a simple test case:
 ```
-llmdap-profile --dataset simple_test --no-log
-# or: python -m llmdap.cli --dataset simple_test --no-log
+llmdap profile --dataset simple_test --no-log
+# short form: llmdap-profile --dataset simple_test --no-log
 ```
+
+Settings (data folder, devices, API keys, LLM backend) come from environment variables
+starting with `LLMDAP_`, or from a `.env` file in the folder you run from. Copy
+`.env.example` to `.env` and edit it; never commit `.env`. Show the effective settings with:
+```
+llmdap settings
+```
+For example, `LLMDAP_DATA_DIR` is the folder with the evaluation data (default
+`/mnt/data/upcast/data`), `LLMDAP_DEVICE=cpu` runs without a GPU, and the OpenAI key is read
+from `OPENAI_API_KEY`. The run arguments (`llmdap profile --help`) stay separate: they define
+the experiment, and the results cache (`all_results/`) is keyed on them.
 
 Look through `introduction.ipynb` for an introduction to how the different parts work.
 
@@ -53,7 +64,7 @@ Some file descriptions:
 - `profiler/optimize`: dspy prompt optimization - not updated in a while/currently not in use
 
 Some missing files (in .gitignore)
-- `profiler/openai_key.py`: the file with the openai api key
+- `.env`: local settings and API keys (see `.env.example`; replaces `profiler/openai_key.py`)
 - `ontologies/efo.owl`: the ontology used for the keybert-retriever for study type - the file is too large for github.
 
 

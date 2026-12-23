@@ -1,7 +1,8 @@
 """Default run arguments, read from the arguments.yaml shipped with the package.
 
 v1.0.1 read arguments.yaml from the current folder, so it only ran from inside profiler/.
-Step 3 replaces this with the settings module.
+Run arguments describe an experiment; machine settings (paths, devices, keys) are in
+llmdap/core/config.py.
 """
 from importlib.resources import files
 
