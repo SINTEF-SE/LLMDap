@@ -16,4 +16,6 @@ protobuf==3.20
 keybert==0.8.5
 owlready2==0.47
 llama-index-retrievers-bm25==0.4.0
+pydantic-settings>=2.0
+filelock>=3.12
 # werkzeug==2.3.8

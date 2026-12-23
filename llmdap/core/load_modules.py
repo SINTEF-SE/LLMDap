@@ -9,14 +9,11 @@ from llmdap.core.schemas import biomed as metadata_schemas
 from llmdap.core import form_filling
 from llmdap.evaluation import evaluation
 from llmdap.core import context as context_shortening
-
-import nltk
-nltk.download('averaged_perceptron_tagger_eng')
+from llmdap.core.config import require_openai_api_key, resolve_device
 
 
 def set_openai_api_key():
-    from llmdap.core.openai_key import API_KEY
-    openai.api_key = API_KEY
+    openai.api_key = require_openai_api_key()
 
 
 def remove_non_single_fields(labels):
@@ -65,7 +62,7 @@ def load_modules(args, preloaded_outlines_model = None, preloaded_dataset = None
                 model_id = "jakiAJK/DeepSeek-R1-Distill-Llama-8B_GPTQ-int4"
             else:
                 model_id = args.ff_model
-            outlines_llm = outlines.models.transformers(model_name=model_id, device = "cuda:2" if torch.cuda.device_count()>1 else "cuda:0")
+            outlines_llm = outlines.models.transformers(model_name=model_id, device = resolve_device("llm"))
         else:
             outlines_llm = preloaded_outlines_model
 

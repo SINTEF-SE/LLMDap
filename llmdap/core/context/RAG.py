@@ -39,8 +39,8 @@ from llmdap.core.context.chunking import chunk_by_headeres_and_clean
 
 def set_openai_api_key():
     import openai
-    from llmdap.core.openai_key import API_KEY
-    openai.api_key = API_KEY
+    from llmdap.core.config import require_openai_api_key
+    openai.api_key = require_openai_api_key()
 
 
 class VectorStoreSimple():

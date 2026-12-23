@@ -6,12 +6,31 @@ import pydantic
 from typing import Optional
 import time
 import json
-import fcntl
 import os
 import openai
+from pathlib import Path
+
+from filelock import FileLock
 
 from llmdap.core import form_filling
 from llmdap.core import context as context_shortening
+from llmdap.core.config import get_settings
+
+
+def results_path(filename) -> Path:
+    """Path of a file in the results folder (setting results_dir, default all_results/)."""
+    return Path(get_settings().results_dir) / filename
+
+
+def results_lock() -> FileLock:
+    """One lock for the results folder, held while a results file is read, updated and written.
+
+    Replaces fcntl.flock (Linux only), so the package also runs on Windows.
+    """
+    folder = Path(get_settings().results_dir)
+    os.makedirs(folder, exist_ok = True)
+    return FileLock(str(folder / ".lock"))
+
 
 def make_optional_model(model: pydantic.BaseModel) -> pydantic.BaseModel:
     """
@@ -28,7 +47,7 @@ def load_form(key, argstring, pydantic_form):
     if not argstring: # something wrong
         raise ValueError
     try:
-        with open("all_results/"+key+".json") as f:
+        with open(results_path(key+".json")) as f:
             data = json.load(f)
     except FileNotFoundError:
         print("------ file not found")
@@ -51,37 +70,35 @@ def save_form(key, argstring, form_dict):
     # to save form from each query (using argstring)
     if not argstring: # something wrong
         raise ValueError
-    try:
-        with open("all_results/"+key+".json") as f:
-            data = json.load(f)
-    except (FileNotFoundError, json.decoder.JSONDecodeError):
-        data= {}
-    data[argstring] = form_dict
-    os.makedirs("all_results", exist_ok = True)
-    with open("all_results/"+key+".json", "w") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
-        json.dump(data, f)
-        fcntl.flock(f, fcntl.LOCK_UN)
+    path = results_path(key+".json")
+    with results_lock():
+        try:
+            with open(path) as f:
+                data = json.load(f)
+        except (FileNotFoundError, json.decoder.JSONDecodeError):
+            data= {}
+        data[argstring] = form_dict
+        with open(path, "w") as f:
+            json.dump(data, f)
 
 
 def save_score(argstring, scores, index_log, choice_log, dataset):
     if not argstring: # something wrong
         raise ValueError
-    try:
-        with open(f"all_results/{dataset}_scores.json") as f:
-            data = json.load(f)
-    except (FileNotFoundError, json.decoder.JSONDecodeError):
-        data= {"scores":{}, "index_logs":{}, "choice_logs":choice_log}
-    data["scores"][argstring] = scores
-    data["index_logs"][argstring] = index_log
-    if not "choice_log" in data:
-        data["choice_log"] = {}
-    data["choice_log"][argstring] = choice_log
-    os.makedirs("all_results", exist_ok = True)
-    with open(f"all_results/{dataset}_scores.json", "w") as f:
-        fcntl.flock(f, fcntl.LOCK_EX)
-        json.dump(data, f)
-        fcntl.flock(f, fcntl.LOCK_UN)
+    path = results_path(f"{dataset}_scores.json")
+    with results_lock():
+        try:
+            with open(path) as f:
+                data = json.load(f)
+        except (FileNotFoundError, json.decoder.JSONDecodeError):
+            data= {"scores":{}, "index_logs":{}, "choice_logs":choice_log}
+        data["scores"][argstring] = scores
+        data["index_logs"][argstring] = index_log
+        if not "choice_log" in data:
+            data["choice_log"] = {}
+        data["choice_log"][argstring] = choice_log
+        with open(path, "w") as f:
+            json.dump(data, f)
 
 
 

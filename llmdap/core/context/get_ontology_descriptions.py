@@ -1,9 +1,21 @@
+from pathlib import Path
+
 from owlready2 import get_ontology
+
+from llmdap.core.config import get_settings
+
+
+def ontology_file(name):
+    """A bare file name (e.g. "efo.owl") is looked up in the ontology_dir setting; other paths are used as given."""
+    path = Path(name)
+    if len(path.parts) == 1:
+        path = Path(get_settings().ontology_dir) / path
+    return str(path)
 
 
 def get_subontology(
             mode, # label or description
-            ontology_path = "../ontologies/efo.owl",  # Path to your OWL file
+            ontology_path = "efo.owl",  # OWL file: a name in the ontology_dir setting, or a path
             top_level_node_iri = "http://purl.obolibrary.org/obo/OBI_0000070", # node labeled "assay"
             node_string_filter = "",
             
@@ -13,7 +25,7 @@ def get_subontology(
     assert mode in ["label","description", "both"]
 
     # Load the ontology using OWLReady2 and extract concept labels
-    ontology = get_ontology(ontology_path).load()
+    ontology = get_ontology(ontology_file(ontology_path)).load()
 
     # Prune ontology
     top_level_node = ontology.search_one(iri = top_level_node_iri)
@@ -43,23 +55,23 @@ def get_subontology(
 
 SUBTREE_BY_FIELDNAME = {
         "hardware_4" :(
-            "../ontologies/obi.owl",
+            "obi.owl",
             "http://purl.obolibrary.org/obo/OBI_0400103"
             ),
         "organism_part_5" :(
-            "../ontologies/bto.owl",
+            "bto.owl",
             "http://purl.obolibrary.org/obo/BTO_0000000"
             ),
         "experimental_designs_10" :(
-            "../ontologies/efo.owl", 
+            "efo.owl", 
             "http://www.ebi.ac.uk/efo/EFO_0001426"
             ),
         "assay_by_molecule_14" :(
-            "../ontologies/efo.owl", 
+            "efo.owl", 
             "http://www.ebi.ac.uk/efo/EFO_0002772"
             ),
         "study_type_18" :(
-            "../ontologies/efo.owl",
+            "efo.owl",
             "http://purl.obolibrary.org/obo/OBI_0000070", # node labeled "assay"
             "EFO", # for some reason terms from obi that are not in efo are included by default. We only want the EFO ones.
             )
