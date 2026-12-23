@@ -1,0 +1,4 @@
+# Who reviews changes to each part of the repository (plan section 3).
+# Add module owners here as they are agreed, e.g.:
+#   /llmdap/connectors/openaire/   @<github-user>
+*                    @ssjiang

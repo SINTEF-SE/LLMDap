@@ -93,7 +93,10 @@ def resolve_device(kind: str, settings: Optional[Settings] = None) -> str:
     if choice != "auto":
         return choice
 
-    import torch
+    try:
+        import torch
+    except ImportError:  # light install without torch: nothing runs on a GPU
+        return "cpu"
 
     n = torch.cuda.device_count()
     if n == 0:

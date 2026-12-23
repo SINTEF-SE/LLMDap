@@ -1,5 +1,8 @@
 """Tests for the settings (llmdap/core/config.py) and the llmdap command line (step 3)."""
 import json
+import sys
+from pathlib import Path
+from types import SimpleNamespace
 
 import pydantic
 import pytest
@@ -22,11 +25,16 @@ def clean_settings(monkeypatch, tmp_path):
     config.get_settings.cache_clear()
 
 
+def same_folder(folder: str, expected: str) -> bool:
+    """data_folder() ends in exactly one '/' and names the expected folder (on Linux and Windows)."""
+    return folder.endswith("/") and not folder[:-1].endswith(("/", "\\")) and Path(folder) == Path(expected)
+
+
 def test_defaults_keep_v101_behaviour():
     s = Settings()
-    assert str(s.data_dir) == "/mnt/data/upcast/data"
-    assert config.data_folder(s) == "/mnt/data/upcast/data/"
-    assert str(s.results_dir) == "all_results"
+    assert s.data_dir == Path("/mnt/data/upcast/data")
+    assert same_folder(config.data_folder(s), "/mnt/data/upcast/data")
+    assert s.results_dir == Path("all_results")
     assert s.device == "auto"
     assert s.openai_api_key is None
 
@@ -35,12 +43,12 @@ def test_environment_and_dotenv(monkeypatch, tmp_path):
     (tmp_path / ".env").write_text("LLMDAP_DATA_DIR=/from/dotenv\nLLMDAP_DEVICE=cpu\n")
     monkeypatch.setenv("LLMDAP_DEVICE", "cuda:3")  # the environment wins over .env
     s = Settings()
-    assert config.data_folder(s) == "/from/dotenv/"
+    assert same_folder(config.data_folder(s), "/from/dotenv")
     assert s.device == "cuda:3"
 
 
 def test_data_folder_adds_one_slash():
-    assert config.data_folder(Settings(data_dir="/data/")) == "/data/"
+    assert same_folder(config.data_folder(Settings(data_dir="/data/")), "/data")
 
 
 @pytest.mark.parametrize("name", ["OPENAI_API_KEY", "LLMDAP_OPENAI_API_KEY"])
@@ -67,12 +75,16 @@ def test_missing_openai_key_gives_clear_error():
     ],
 )
 def test_auto_device(monkeypatch, gpus, llm, embed):
-    import torch
-
-    monkeypatch.setattr(torch.cuda, "device_count", lambda: gpus)
+    # a stand-in for torch, so the test also runs where torch is not installed (CI)
+    monkeypatch.setitem(sys.modules, "torch", SimpleNamespace(cuda=SimpleNamespace(device_count=lambda: gpus)))
     s = Settings()
     assert config.resolve_device("llm", s) == llm
     assert config.resolve_device("embed", s) == embed
+
+
+def test_auto_device_without_torch(monkeypatch):
+    monkeypatch.setitem(sys.modules, "torch", None)  # import torch raises ImportError
+    assert config.resolve_device("llm", Settings()) == "cpu"
 
 
 def test_explicit_devices():
@@ -107,8 +119,9 @@ def test_settings_command(capsys, monkeypatch):
     assert "llm device (resolved) = cpu" in out
 
 
+@pytest.mark.models
 def test_results_are_written_to_results_dir_with_lock(monkeypatch, tmp_path):
-    from llmdap.core import run_modules
+    run_modules = pytest.importorskip("llmdap.core.run_modules", reason="needs the full install (torch, weave)")
 
     monkeypatch.setenv("LLMDAP_RESULTS_DIR", str(tmp_path / "res"))
     config.get_settings.cache_clear()
@@ -129,10 +142,11 @@ def test_results_are_written_to_results_dir_with_lock(monkeypatch, tmp_path):
     assert scores["scores"] == {"args-a": {"organism": [1]}}
 
 
+@pytest.mark.models
 def test_ontology_file_names_use_ontology_dir(monkeypatch, tmp_path):
-    from llmdap.core.context import get_ontology_descriptions as onto
+    onto = pytest.importorskip("llmdap.core.context.get_ontology_descriptions", reason="needs the full install")
 
     monkeypatch.setenv("LLMDAP_ONTOLOGY_DIR", str(tmp_path))
     config.get_settings.cache_clear()
-    assert onto.ontology_file("efo.owl") == str(tmp_path / "efo.owl")
-    assert onto.ontology_file("/abs/x.owl") == "/abs/x.owl"
+    assert Path(onto.ontology_file("efo.owl")) == tmp_path / "efo.owl"
+    assert Path(onto.ontology_file("/abs/x.owl")) == Path("/abs/x.owl")

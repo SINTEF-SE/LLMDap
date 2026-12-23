@@ -1,0 +1,25 @@
+name: Feature or change
+description: A new feature, connector, provider, or a change to an interface
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What and why
+    validations:
+      required: true
+  - type: dropdown
+    id: interface
+    attributes:
+      label: Does it change a shared interface?
+      description: Connector, LLMProvider, registries, record model or API. Changes need a decision record in docs/decisions/ and maintainer approval.
+      options:
+        - "No"
+        - "Yes"
+        - "Not sure"
+    validations:
+      required: true
+  - type: textarea
+    id: how
+    attributes:
+      label: Proposed approach (optional)

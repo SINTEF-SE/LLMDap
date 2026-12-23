@@ -25,3 +25,24 @@ include = ["llmdap*"]
 
 [tool.setuptools.package-data]
 llmdap = ["arguments.yaml"]
+
+[tool.ruff]
+line-length = 130
+target-version = "py310"
+# Checked now: new and refactored code, and everything under contrib/ and llmdap/connectors/.
+# The research code of v1.0.1 is added to this list as it is refactored (steps 4-8).
+include = [
+    "llmdap/__init__.py",
+    "llmdap/cli.py",
+    "llmdap/core/config.py",
+    "llmdap/core/defaults.py",
+    "llmdap/core/registry.py",
+    "llmdap/core/llm/**/*.py",
+    "llmdap/connectors/**/*.py",
+    "contrib/**/*.py",
+    "tests/conftest.py",
+    "tests/unit/test_settings.py",
+    "tests/unit/test_registry.py",
+    "tests/unit/test_llm_providers.py",
+    "tests/unit/test_connectors.py",
+]
