@@ -8,6 +8,10 @@
 
 LLMDap is a generic, domain-agnostic solution for automated metadata generation. It uses Large Language Models (LLM) and Retrieval-Augmented Generation (RAG) to produce consistent, high-quality metadata. This metadata aligns with domain ontologies, improving dataset discoverability.
 
+**Contributing:** see [CONTRIBUTING.md](CONTRIBUTING.md) for the set-up (including a light
+install without GPU and a local LLM through Ollama), the workflow for student groups, and how
+to add a connector or LLM provider as a plug-in.
+
 
 ## How to run:
 

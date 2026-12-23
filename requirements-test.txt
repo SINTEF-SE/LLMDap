@@ -1,0 +1,12 @@
+# Light install for development, the unit tests and CI: no torch, no models, no GPU.
+# Enough for connectors, LLM providers (e.g. Ollama through openai_compatible), contrib/ packages and tests.
+#   pip install -r requirements-test.txt
+#   pip install -e . --no-deps        (in this order: the other order makes pip list the missing heavy packages)
+#   pytest -m "not models"
+# The full install (requirements.txt) is needed to run profiling and the tests marked `models`.
+pydantic>=2.7
+pydantic-settings>=2.0
+filelock>=3.12
+PyYAML>=6.0
+openai>=1.40
+pytest>=8.0

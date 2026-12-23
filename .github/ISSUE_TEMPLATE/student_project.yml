@@ -1,0 +1,73 @@
+name: Student project scope
+description: Agree on the scope of a student project before the group starts (one issue per group)
+title: "[Student project] <topic>"
+labels: ["student"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Filled in by the group together with the supervisor; a maintainer confirms it.
+        See CONTRIBUTING.md (section "Student projects") for how the work is merged.
+  - type: input
+    id: group
+    attributes:
+      label: Group, programme and semester
+      placeholder: "e.g. NTNU bachelor, spring 2027, 3 students"
+    validations:
+      required: true
+  - type: input
+    id: supervisors
+    attributes:
+      label: Supervisors (SINTEF and university)
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: Goal
+      description: What the group builds, in a few sentences.
+    validations:
+      required: true
+  - type: dropdown
+    id: module
+    attributes:
+      label: Where the code goes
+      options:
+        - a connector (llmdap/connectors or a contrib/ package)
+        - an LLM provider (contrib/ package)
+        - a contrib/ prototype (other)
+        - UI (LLMDapCat)
+        - other (describe below)
+    validations:
+      required: true
+  - type: textarea
+    id: interfaces
+    attributes:
+      label: Interfaces used
+      description: Which LLMDap interfaces the work builds on (e.g. Connector, LLMProvider, registries). Changes to them must be agreed here first.
+    validations:
+      required: true
+  - type: textarea
+    id: merge
+    attributes:
+      label: What will be merged at the end
+      description: The code, tests and documentation that the final PR will contain, and what stays in the fork.
+    validations:
+      required: true
+  - type: input
+    id: dates
+    attributes:
+      label: Dates
+      description: Final PR at least four weeks before thesis submission.
+      placeholder: "Final PR: 2027-04-15; thesis submission: 2027-05-20"
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Agreements
+      options:
+        - label: Contributions are under the MIT licence of the repository, signed off with `git commit -s` (DCO)
+          required: true
+        - label: No personal data, restricted data or API keys in the repository
+          required: true
