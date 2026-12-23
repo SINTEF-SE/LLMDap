@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "llmdap"
-version = "1.1.0.dev0"
+version = "2.0.0.dev1"
 description = "LLMDap: LLM-based metadata profiler for scientific documents"
 readme = "README.md"
 license = "MIT"
